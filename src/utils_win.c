@@ -47,13 +47,13 @@ int GetDevice(char* filepath, HANDLE* hSerial)
     return 0;
 }
 
-int Write(HANDLE* file, char* data)
+int Write(HANDLE file, char* data)
 {
     UINT totalWritten = 0;
     while (totalWritten < strlen(data)*sizeof(char))
     {
         DWORD written;
-        if (!WriteFile(*file, data+totalWritten, strlen(data)-totalWritten, &written, NULL))
+        if (!WriteFile(file, data+totalWritten, strlen(data)-totalWritten, &written, NULL))
         {
             printf("Error writing to file: %d", GetLastError());
             return 1;
@@ -70,12 +70,12 @@ int Write(HANDLE* file, char* data)
     return 0;
 }
 
-int Read(HANDLE* file, char* buf, int size)
+int Read(HANDLE file, char* buf, int size)
 {
     DWORD bytesRead = 0;
     // printf("Reading with handle=%p\n", (void*)*file);
 
-    if (!ReadFile(*file, buf, size - 1, &bytesRead, NULL)) {
+    if (!ReadFile(file, buf, size - 1, &bytesRead, NULL)) {
         printf("Read error: %lu\n", GetLastError());
         return -1;
     }
@@ -84,7 +84,7 @@ int Read(HANDLE* file, char* buf, int size)
     return (int)bytesRead;
 }
 
-void Close(HANDLE* file)
+void Close(HANDLE file)
 {
-    CloseHandle(*file);
+    CloseHandle(file);
 }

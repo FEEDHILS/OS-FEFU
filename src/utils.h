@@ -6,6 +6,6 @@
 #endif
 
 int GetDevice(char* filename, FILEDEVICE* out);
-int Write(FILEDEVICE* file, char* data);
-int Read(FILEDEVICE* file, char* buf, int size);
-void Close(FILEDEVICE* file);
+int Write(FILEDEVICE file, char* data);
+int Read(FILEDEVICE file, char* buf, int size);
+void Close(FILEDEVICE file);

@@ -1,7 +1,7 @@
-#include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <signal.h>
+#include <unistd.h>
 #include "utils.h"
 
 #define SLEEP_TIME 1
@@ -30,7 +30,7 @@ int main(int argc, char* argv[])
 
 
     if (GetDevice(argv[1], &file))
-        return GetLastError();
+        return 1;
 
     while(flag)
     {
@@ -39,7 +39,7 @@ int main(int argc, char* argv[])
 
         char line[16];
         sprintf(line, "TEMP: %f\n", temp);
-        Write(&file, line);
+        Write(file, line);
 
         #ifdef _WIN32
         Sleep(1000);
@@ -48,6 +48,6 @@ int main(int argc, char* argv[])
         #endif
     }
 
-    Close(&file);
+    Close(file);
     return 0;
 }
